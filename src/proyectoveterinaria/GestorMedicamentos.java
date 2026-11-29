@@ -5,6 +5,7 @@
 package proyectoveterinaria;
 
 import proyectoveterinaria.RF03.Medicamento;
+import utiles.Validador;
 
 /**
  *
@@ -22,8 +23,8 @@ public class GestorMedicamentos {
         String error = validarDatos(m);
         if (error != null) return fallar(error);
 
-        if (posicionPorCodigo(m.getCodigo()) != -1){
-            return fallar("Ya existe una mascota con ese Codigo.");
+        if (existeCodigo(m.getCodigo())){
+            return fallar("Ya existe un medicamento con ese Codigo.");
         }
    
         if (cantidad == medicamentos.length) ampliarArreglo();
@@ -39,25 +40,27 @@ public class GestorMedicamentos {
         if (error != null) return fallar(error);
 
         int pos = posicionPorCodigo(m.getCodigo());
-        if (pos == -1) return fallar("No se encontro una medicina con ese Codigo.");
+        if (pos == -1) return fallar("No se encontro un medicamento con ese Codigo.");
 
         Medicamento actual = medicamentos[pos];
-
-        Medicamento otroMedicamento = buscarPorCodigo(m.getCodigo());
-        if (otroMedicamento != null && otroMedicamento != actual){
-            return fallar("El usuario '" + m.getCodigo() + "' ya esta en uso.");
-
-        }
-
-        medicamentos[pos] = m;
+        actual.setNombre(m.getNombre());
+        actual.setPrecioUnitario(m.getPrecioUnitario());
+        actual.setFechaVencimiento(m.getFechaVencimiento());
+        actual.setDosisPorKg(m.getDosisPorKg());
         return true;
+
+    }
+    
+    public boolean eliminar(Medicamento m) {
+        if (m == null) return fallar("El medicamento no puede ser nulo.");
+        return eliminar(m.getCodigo());
     }
     
     public boolean eliminar(String codigo) {
         ultimoError = "";
 
         int pos = posicionPorCodigo(codigo);
-        if (pos == -1) return fallar("No se encontro una medicina con ese codigo.");
+        if (pos == -1) return fallar("No se encontro un medicamento con ese codigo.");
 
         for (int i = pos; i < cantidad - 1; i++) {
             medicamentos[i] = medicamentos[i + 1];   // desplaza a la izquierda
@@ -67,29 +70,71 @@ public class GestorMedicamentos {
         return true;
     }
     
+        public boolean reponerStock(String codigo, int unidades) {
+        ultimoError = "";
+
+        Medicamento m = buscarPorCodigo(codigo);
+        if (m == null) return fallar("No se encontro un medicamento con ese codigo.");
+        if (!m.agregarStock(unidades)) return fallar("La cantidad a reponer debe ser mayor que 0.");
+        return true;
+        }
+    
+    public int getCantidad() { return cantidad; }
+
+    public Medicamento getMedicamento(int i) {
+        if (i < 0 || i >= cantidad) return null;
+        return medicamentos[i];
+    }
     
      private String validarDatos(Medicamento m) {
-        if (m == null) return "El medicamento no puede ser nulo.";
-
-        String error = Medicamento.validarMascota(m.getCodigoMascota(), m.getNombre(),
-                m.getEspecie(), m.getRaza(), m.getSexo());
-        if (error != null){
-            return error;
-        }
+           if (m == null) return "El medicamento no puede ser nulo.";
+        return Validador.validarMedicamento(m.getCodigo(), m.getNombre(), m.getStock(),
+                m.getPrecioUnitario(), m.getFechaVencimiento(), m.getDosisPorKg());
     }
-     
+
      private int posicionPorCodigo(String codigo) {
         if (codigo == null) return -1;
         for (int i = 0; i < cantidad; i++) {
-            if (medicamentos[i].getCodigo().equals(codigo)) return i;
+            if (medicamentos[i].getCodigo().equalsIgnoreCase(codigo.trim())) return i;
         }
         return -1;
     }
      
-     public Medicamento buscarPorCodigo(String codigoMascota) {
-        int pos = posicionPorCodigo(codigoMascota);
+     public Medicamento buscarPorCodigo(String codigo) {
+        int pos = posicionPorCodigo(codigo);
         return pos == -1 ? null : medicamentos[pos];
     }
+     
+     public boolean existeCodigo(String codigo) {
+        return posicionPorCodigo(codigo) != -1;
+    }
+
+     public Medicamento[] listar() {
+        Medicamento[] lista = new Medicamento[cantidad];
+        for (int i = 0; i < cantidad; i++) {
+            lista[i] = medicamentos[i];
+        }
+        return lista;
+    }
+     
+     public Medicamento[] listarDisponibles() {
+        int contador = 0;
+        for (int i = 0; i < cantidad; i++) {
+            if (!medicamentos[i].estaVencido() && medicamentos[i].getStock() > 0){
+                contador++;
+            }
+        }
+
+        Medicamento[] resultado = new Medicamento[contador];
+        int k = 0;
+        for (int i = 0; i < cantidad; i++) {
+            if (!medicamentos[i].estaVencido() && medicamentos[i].getStock() > 0) {
+                resultado[k++] = medicamentos[i];
+            }
+        }
+        return resultado;
+    }
+     
      
      private void ampliarArreglo() {
         Medicamento[] nuevo = new Medicamento[medicamentos.length * 2];
@@ -103,5 +148,9 @@ public class GestorMedicamentos {
         return false;
     }
     
+     public String getUltimoError() {
+        return ultimoError; 
+    }
+
     
 }

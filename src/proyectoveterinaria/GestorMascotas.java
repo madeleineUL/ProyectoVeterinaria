@@ -7,6 +7,7 @@ import modelo.Administrador;
 import modelo.Empleado;
 import proyectoveterinaria.RF03.Mascota;
 import proyectoveterinaria.RF03.Medicamento;
+import utiles.Validador;
 
 /**
  *
@@ -15,7 +16,13 @@ import proyectoveterinaria.RF03.Medicamento;
 public class GestorMascotas {
     private Mascota[] mascotas = new Mascota[10];
     private int cantidad = 0;
+    private int correlativo= 0;
     private String ultimoError = "";
+    private final GestorClientes gestorClientes;
+    
+    public GestorMascotas(GestorClientes gestorClientes){
+        this.gestorClientes = gestorClientes;
+    }
     
     // ---------- REGISTRAR ----------
     public boolean registrar(Mascota m) {
@@ -27,6 +34,14 @@ public class GestorMascotas {
         if (posicionPorCodigo(m.getCodigoMascota()) != -1){
             return fallar("Ya existe una mascota con ese Codigo.");
         }
+        
+        if (m.getPropietario() == null)
+            return fallar("La mascota debe estar asociada a un cliente.");
+        if (!gestorClientes.existeDNI(m.getPropietario().getDNI()))
+            return fallar("El propietario no esta registrado como cliente.");
+        if (existeCodigo(m.getCodigoMascota()))
+            return fallar("Ya existe una mascota con ese codigo.");
+        
    
         if (cantidad == mascotas.length) ampliarArreglo();
         mascotas[cantidad] = m;
@@ -44,15 +59,22 @@ public class GestorMascotas {
         if (pos == -1) return fallar("No se encontro una mascota con ese Codigo.");
 
         Mascota actual = mascotas[pos];
-
-        Mascota otraMascota = buscarPorCodigo(m.getCodigoMascota());
-        if (otraMascota != null && otraMascota != actual){
-            return fallar("El usuario '" + m.getCodigoMascota() + "' ya esta en uso.");
-
-        }
+        actual.setNombre(m.getNombre());
+        actual.setRaza(m.getRaza());
+        actual.setSexo(m.getSexo());
+        actual.setFechaNacimiento(m.getFechaNacimiento());
+        actual.setPeso(m.getPeso());
+        actual.setEstado(m.getEstado());
 
         mascotas[pos] = m;
         return true;
+    }
+    
+    public boolean eliminar(Mascota m) {
+        if (m == null){
+            return fallar("La mascota no puede ser nula.");
+        }
+        return eliminar(m.getCodigoMascota());
     }
     
     public boolean eliminar(String codigoMascota) {
@@ -70,17 +92,15 @@ public class GestorMascotas {
     }
     
     
-     private String validarDatos(Mascota m) {
-        if (m == null) return "La mascota no puede ser nula.";
-
-        String error = Mascota.validarMascota(m.getCodigoMascota(), m.getNombre(),
-                m.getEspecie(), m.getRaza(), m.getSexo());
-        if (error != null){
-            return error;
+    private String validarDatos(Mascota m) {
+        if (m == null){
+            return "La mascota no puede ser nula.";
         }
+        return Validador.validarMascota(m.getCodigoMascota(), m.getNombre(), m.getRaza(),
+                m.getSexo(), m.getFechaNacimiento(), m.getPeso(), m.getEstado());
     }
      
-     private int posicionPorCodigo(String codigoMascota) {
+    private int posicionPorCodigo(String codigoMascota) {
         if (codigoMascota == null) return -1;
         for (int i = 0; i < cantidad; i++) {
             if (mascotas[i].getCodigoMascota().equals(codigoMascota)) return i;
@@ -93,6 +113,46 @@ public class GestorMascotas {
         return pos == -1 ? null : mascotas[pos];
     }
      
+      public boolean existeCodigo(String codigo) {
+        return posicionPorCodigo(codigo) != -1;
+    }
+     
+      public Mascota[] listar() {
+        Mascota[] lista = new Mascota[cantidad];
+        for (int i = 0; i < cantidad; i++) {
+            lista[i] = mascotas[i]; 
+            }
+        return lista;
+    }
+      
+      public Mascota[] listarPorPropietario(String dniCliente) {
+        int contador = 0;
+        for (int i = 0; i < cantidad; i++) {
+            if (mascotas[i].getPropietario().getDNI().equals(dniCliente)) contador++;
+        }
+
+        Mascota[] resultado = new Mascota[contador];
+        int k = 0;
+        for (int i = 0; i < cantidad; i++) {
+            if (mascotas[i].getPropietario().getDNI().equals(dniCliente)) {
+                resultado[k++] = mascotas[i];
+            }
+        }
+        return resultado;
+    }
+     public String generarCodigo() {
+        String codigo;
+        do {
+            correlativo++;
+            String numero = "" + correlativo;
+            while (numero.length() < 4) {
+                numero = "0" + numero;   // agrega ceros a la izquierda hasta tener 4 digitos
+            }
+            codigo = "M" + numero;
+        } while (existeCodigo(codigo));
+        return codigo;
+    }
+      
      private void ampliarArreglo() {
         Mascota[] nuevo = new Mascota[mascotas.length * 2];
         for (int i = 0; i < cantidad; i++) {
@@ -104,5 +164,10 @@ public class GestorMascotas {
         ultimoError = mensaje;
         return false;
     }
+     
+     public String getUltimoError() {
+         return ultimoError; 
+     }
+
     
 }

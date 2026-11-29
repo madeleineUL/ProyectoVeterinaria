@@ -30,4 +30,19 @@ public class Servicio {
     public int getDuracionEstimada() {
         return duracionEstimada;
     }
+    
+    public void setNombre(String nombre) {
+        this.nombre = nombre; 
+    }
+    public void setPrecioBase(double precioBase) {
+        this.precioBase = precioBase; 
+    }
+    public void setDuracionEstimada(int duracionEstimada) {
+        this.duracionEstimada = duracionEstimada; 
+    }
+
+    @Override
+    public String toString() {
+        return codigo + " - " + nombre + " (S/ " + precioBase + ", " + duracionEstimada + " min)";
+    }
 }

@@ -175,6 +175,15 @@ public class Validador {
         if (dosisPorKg <= 0) return "La dosis por kilo debe ser mayor que 0.";
         return null;
     }
+       
+      public static String validarServicio(String codigo, String nombre,
+                                         double precioBase, int duracionEstimada) {
+        if (esVacio(codigo)) return "El codigo del servicio es obligatorio.";
+        if (esVacio(nombre)) return "El nombre del servicio es obligatorio.";
+        if (precioBase <= 0) return "El precio base debe ser mayor que 0.";
+        if (duracionEstimada <= 0) return "La duracion estimada debe ser mayor que 0 minutos.";
+        return null;
+    }
     
     
 }

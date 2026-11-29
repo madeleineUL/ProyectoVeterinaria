@@ -63,8 +63,6 @@ public abstract class Mascota {
         return propietario;
     }
 
-    public abstract double calcularDosis(Medicamento medicamento);
-
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
@@ -89,8 +87,13 @@ public abstract class Mascota {
         this.estado = estado;
     }
     
-    
-    
+    public abstract double calcularDosis(Medicamento medicamento);
+
+    @Override
+    public String toString() {
+        return codigoMascota + " - " + nombre + " (" + especie + ")";
+    }
+
 }
   
 
