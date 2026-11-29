@@ -1,5 +1,4 @@
 package proyectoveterinaria.RF03;
-import proyectoveterinaria.Medicamento;
 import modelo.Cliente;
 
 public abstract class Mascota {
@@ -65,6 +64,33 @@ public abstract class Mascota {
     }
 
     public abstract double calcularDosis(Medicamento medicamento);
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setRaza(String raza) {
+        this.raza = raza;
+    }
+
+    public void setSexo(String sexo) {
+        this.sexo = sexo;
+    }
+
+    public void setFechaNacimiento(String fechaNacimiento) {
+        this.fechaNacimiento = fechaNacimiento;
+    }
+
+    public void setPeso(double peso) {
+        this.peso = peso;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+    
+    
+    
 }
   
 

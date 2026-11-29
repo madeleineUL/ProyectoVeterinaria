@@ -1,5 +1,4 @@
 package proyectoveterinaria.RF03;
-import proyectoveterinaria.Medicamento;
 import modelo.Cliente;
 
 public class Perro extends Mascota {
@@ -11,6 +10,6 @@ public class Perro extends Mascota {
 
     @Override
     public double calcularDosis(Medicamento medicamento) {
-        return 0;
+            return peso * medicamento.getDosisPorKg() * 0.8;
     }
 }

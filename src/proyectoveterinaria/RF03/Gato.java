@@ -1,5 +1,4 @@
 package proyectoveterinaria.RF03;
-import proyectoveterinaria.Medicamento;
 import modelo.Cliente;
 
 public class Gato extends Mascota {
@@ -9,8 +8,9 @@ public class Gato extends Mascota {
     super(codigoMascota, nombre, "Gato", raza, sexo, fechaNacimiento, peso, estado, propietario);
     }
 
+
     @Override
     public double calcularDosis(Medicamento medicamento) {
-        return 0;
+            return peso * medicamento.getDosisPorKg() * 0.1;
     }
 }
