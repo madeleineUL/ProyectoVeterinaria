@@ -9,9 +9,9 @@ package modelo;
  * @author EQUIPO
  */
 public abstract class  Persona {
-    private String DNI;
-    private String nombre;
-    private String apellido;
+    protected String DNI;
+    protected String nombre;
+    protected String apellido;
 
     public Persona(String DNI, String nombre, String apellido) {
         this.DNI = DNI;
