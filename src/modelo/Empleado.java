@@ -14,7 +14,7 @@ public abstract class Empleado extends Persona {
     protected String rol;
     
     public static final String rolAdministrador = "Administrador";
-    public static final String rolRecepcion = "Recepcion";
+    public static final String rolRecepcion = "Recepcionista";
     public static final String rolVeterinario = "Veterinario";
 
     public Empleado(String DNI, String nombre, String apellido,

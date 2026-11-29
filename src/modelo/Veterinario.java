@@ -14,7 +14,7 @@ public class Veterinario extends Empleado {
 
     private String horario;
 
-    public Veterinario(String horario, String DNI, String nombre, String apellido, String usuario, String contraseña) {
+    public Veterinario(String DNI, String nombre, String apellido, String usuario, String contraseña,String horario) {
         super(DNI, nombre, apellido, usuario, contraseña);
         this.horario = horario;
     }

@@ -3,6 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package modelo;
+import utiles.Descuento;
+import utiles.DescuentoFrecuente;
+import utiles.DescuentoRegular;
 
 /**
  *
@@ -54,6 +57,14 @@ public class Cliente extends Persona {
 
     public void setDireccion(String direccion) {
         this.direccion = direccion;
+    }
+    
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+    
+    public void setApellido(String apellido){
+        this.apellido = apellido;
     }
 
     public void registrarAtencionFinalizada() {
