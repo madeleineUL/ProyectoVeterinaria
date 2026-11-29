@@ -12,10 +12,17 @@ public abstract class Empleado extends Persona {
     protected String usuario;
     protected String contraseña;
     protected String rol;
+    
+    public static final String rolAdministrador = "Administrador";
+    public static final String rolRecepcion = "Recepcion";
+    public static final String rolVeterinario = "Veterinario";
 
-    public Empleado(String DNI, String nombre, String apellido) {
+    public Empleado(String DNI, String nombre, String apellido,
+                    String usuario, String contraseña) {
         super(DNI, nombre, apellido);
-    }
+        this.usuario = usuario;
+        this.contraseña = contraseña;
+    }    
 
     public String getDNI(){
         return DNI;
@@ -30,9 +37,19 @@ public abstract class Empleado extends Persona {
         return contraseña;
     }
 
+    public void setUsuario(String usuario) {
+        this.usuario = usuario;
+    }
+
+    public void setContraseña(String contraseña) {
+        this.contraseña = contraseña;
+    }
+    
+    
+
     
     public abstract String getRol();
-    public abstract void getOpcionesMenu();
+    public abstract String[] getOpcionesMenu();
     
     
     

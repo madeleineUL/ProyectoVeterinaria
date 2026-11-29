@@ -12,23 +12,29 @@ import modelo.Empleado;
  */
 public class Administrador extends Empleado {
 
-    public Administrador(String DNI, String nombre, String apellido) {
-        super(DNI, nombre, apellido);
+    public Administrador(String DNI, String nombre, String apellido, String usuario, String contraseña) {
+        super(DNI, nombre, apellido, usuario, contraseña);
     }
 
-    public void generarReporte(){
-        
-    }
+
+
+    public Object[][] generarReporte(Reporte r) {
+        if (r == null) return new Object[0][0];
+        return r.generar();
+    }    
     
     @Override
     public String getRol() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return rolAdministrador;
     }
 
     @Override
-    public void getOpcionesMenu() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public String[] getOpcionesMenu() {
+        return new String[] {
+            "Gestionar empleados",
+            "Gestionar servicios",
+            "Reportes"
+        };
     }
-    
     
 }

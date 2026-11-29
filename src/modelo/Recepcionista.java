@@ -12,22 +12,26 @@ import modelo.Empleado;
  */
 public class Recepcionista extends Empleado {
 
-    public Recepcionista(String DNI, String nombre, String apellido) {
-        super(DNI, nombre, apellido);
+    public Recepcionista(String DNI, String nombre, String apellido, String usuario, String contraseña) {
+        super(DNI, nombre, apellido, usuario, contraseña);
     }
-    
+
+
     
     
     @Override
     public String getRol() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
+        return rolRecepcion;
+    }   
 
     @Override
-    public void getOpcionesMenu() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public String[] getOpcionesMenu() {
+        return new String[] {
+            "Gestionar clientes",
+            "Gestionar mascotas",
+            "Programar citas"
+        };
     }
-    
 
     
 }

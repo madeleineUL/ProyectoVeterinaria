@@ -14,29 +14,53 @@ public class Veterinario extends Empleado {
 
     private String horario;
 
-    public Veterinario(String horario, String DNI, String nombre, String apellido) {
-        super(DNI, nombre, apellido);
+    public Veterinario(String horario, String DNI, String nombre, String apellido, String usuario, String contraseña) {
+        super(DNI, nombre, apellido, usuario, contraseña);
         this.horario = horario;
+    }
+
+    public String getHorario() {
+        return horario;
+    }
+
+    public void setHorario(String horario) {
+        this.horario = horario;
+    }
+    
+     private int[] leerHorario() {
+        if (horario == null || !horario.matches("\\d{1,2}:\\d{2}-\\d{1,2}:\\d{2}")) return null;
+        String[] partes = horario.split("-");
+        int inicio = Integer.parseInt(partes[0].split(":")[0]);
+        int fin = Integer.parseInt(partes[1].split(":")[0]);
+        if (inicio >= fin || inicio < 0 || fin > 24) return null;
+        return new int[] { inicio, fin };
     }
 
    
     
     
 
-    public void estaDisponible(String fecha,  int hora){
-        
+    public boolean estaDisponible(String fecha,  int hora){
+           int[] rango = leerHorario();
+        if (rango == null){
+            return false;
+        }
+        return hora >= rango[0] && hora < rango[1]; 
     }
     
     @Override
     public String getRol() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return rolVeterinario;
     }
 
     @Override
-    public void getOpcionesMenu() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public String[] getOpcionesMenu() {
+        return new String[] {
+            "Registrar diagnosticos",
+            "Registrar tratamientos",
+            "Finalizar atenciones"
+        };
     }
-    
  
     
 }
