@@ -23,6 +23,16 @@ public class GestorMascotas {
     public GestorMascotas(GestorClientes gestorClientes){
         this.gestorClientes = gestorClientes;
     }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+
+    public Mascota[] getMascotas() {
+        return mascotas;
+    }
+    
+    
     
     // ---------- REGISTRAR ----------
     public boolean registrar(Mascota m) {

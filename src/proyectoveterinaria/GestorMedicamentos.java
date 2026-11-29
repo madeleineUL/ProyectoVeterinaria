@@ -78,6 +78,12 @@ public class GestorMedicamentos {
         if (!m.agregarStock(unidades)) return fallar("La cantidad a reponer debe ser mayor que 0.");
         return true;
         }
+        
+        public boolean descontarStock(String codigo, int unidades) {
+        if (!puedeUsar(codigo, unidades)) return false;
+        buscarPorCodigo(codigo).descontarStock(unidades);
+        return true;
+}
     
     public int getCantidad() { return cantidad; }
 
@@ -85,6 +91,17 @@ public class GestorMedicamentos {
         if (i < 0 || i >= cantidad) return null;
         return medicamentos[i];
     }
+    
+    public boolean puedeUsar(String codigo, int unidades) {
+    ultimoError = "";
+
+    Medicamento m = buscarPorCodigo(codigo);
+    if (m == null) return fallar("No se encontro un medicamento con ese codigo.");
+
+    String problema = m.validarUso(unidades);
+    if (problema != null) return fallar(problema);
+    return true;
+}
     
      private String validarDatos(Medicamento m) {
            if (m == null) return "El medicamento no puede ser nulo.";

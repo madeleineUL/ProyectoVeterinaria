@@ -48,6 +48,12 @@ public class Veterinario extends Empleado {
         return hora >= rango[0] && hora < rango[1]; 
     }
     
+      public boolean estaDisponible(String fecha, int inicioEnMinutos, int finEnMinutos) {
+        int[] rango = leerHorario();
+        if (rango == null) return false;
+        return inicioEnMinutos >= rango[0] * 60 && finEnMinutos <= rango[1] * 60;
+    }
+    
     @Override
     public String getRol() {
         return rolVeterinario;

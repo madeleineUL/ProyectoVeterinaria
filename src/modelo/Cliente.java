@@ -21,14 +21,12 @@ public class Cliente extends Persona {
     public static final int atencionesFrecuente = 5;
     public static final double porcentajeFrecuente = 0.10;
 
-    public Cliente(String DNI, String nombre, String apellido,String telefono, String correo, String direccion, int atencionesFinalizadas) {
-
+    public Cliente(String DNI, String nombre, String apellido, String telefono, String correo, String direccion) {
         super(DNI, nombre, apellido);
-
         this.telefono = telefono;
         this.correo = correo;
         this.direccion = direccion;
-        this.atencionesFinalizadas = 0; //se empieza con 0
+        this.atencionesFinalizadas = 0;   // todo cliente nuevo empieza en 0
     }
 
     public String getTelefono() {
