@@ -13,18 +13,19 @@ public class Cliente extends Persona {
     private String telefono;
     private String correo;
     private String direccion;
-    private String categoria;
     private int atencionesFinalizadas;
+    
+    public static final int atencionesFrecuente = 5;
+    public static final double porcentajeFrecuente = 0.10;
 
-    public Cliente(String DNI, String nombre, String apellido,String telefono, String correo, String direccion,String categoria, int atencionesFinalizadas) {
+    public Cliente(String DNI, String nombre, String apellido,String telefono, String correo, String direccion, int atencionesFinalizadas) {
 
         super(DNI, nombre, apellido);
 
         this.telefono = telefono;
         this.correo = correo;
         this.direccion = direccion;
-        this.categoria = categoria;
-        this.atencionesFinalizadas = atencionesFinalizadas;
+        this.atencionesFinalizadas = 0; //se empieza con 0
     }
 
     public String getTelefono() {
@@ -37,10 +38,6 @@ public class Cliente extends Persona {
 
     public String getDireccion() {
         return direccion;
-    }
-
-    public String getCategoria() {
-        return categoria;
     }
 
     public int getAtencionesFinalizadas() {
@@ -59,11 +56,29 @@ public class Cliente extends Persona {
         this.direccion = direccion;
     }
 
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
+    public void registrarAtencionFinalizada() {
+        atencionesFinalizadas++;
     }
 
-    public void setAtencionesFinalizadas(int atencionesFinalizadas) {
-        this.atencionesFinalizadas = atencionesFinalizadas;
+    public boolean esFrecuente() {
+        return atencionesFinalizadas >= atencionesFrecuente;
     }
+
+    public String getCategoria() {
+        return esFrecuente() ? "Cliente Frecuente" : "Cliente Regular";
+    }
+
+  
+    public double calcularDescuento(double monto) {
+        Descuento descuento;
+
+    if (esFrecuente()) {
+        descuento = new DescuentoFrecuente(porcentajeFrecuente);
+    } else {
+        descuento = new DescuentoRegular(0.0);
+    }
+
+    return descuento.calcularDescuento(monto);
+    }
+    
 }
