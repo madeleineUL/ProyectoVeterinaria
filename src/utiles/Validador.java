@@ -136,7 +136,7 @@ public class Validador {
         return null;
     } 
     
-     public static String validarMascota(String codigo, String nombre, String raza, String sexo,
+    public static String validarMascota(String codigo, String nombre, String raza, String sexo,
                                         String fechaNacimiento, double peso, String estado) {
         if (esVacio(codigo)){
             return "El codigo de la mascota es obligatorio.";
@@ -148,12 +148,33 @@ public class Validador {
             return "La raza es obligatoria.";
         }
         if (sexo == null || !(sexo.equalsIgnoreCase("Macho") || sexo.equalsIgnoreCase("Hembra"))){
-         return "El sexo debe ser Macho o Hembra.";
+            return "El sexo debe ser Macho o Hembra.";
         }
-        if (!fechaValida(fechaNacimiento))
+        if (!fechaValida(fechaNacimiento)){
             return "La fecha de nacimiento debe tener formato dd/MM/yyyy y no ser futura.";
-        if (peso <= 0) return "El peso debe ser mayor que 0.";
-        if (esVacio(estado)) return "El estado es obligatorio.";
+        }
+        if (peso <= 0){
+            return "El peso debe ser mayor que 0.";
+        }
+        if (esVacio(estado)){
+            return "El estado es obligatorio.";
+        }
         return null;
     }
+    
+    
+       public static String validarMedicamento(String codigo, String nombre, int stock,
+                                            double precioUnitario, String fechaVencimiento,
+                                            double dosisPorKg) {
+        if (esVacio(codigo)) return "El codigo del medicamento es obligatorio.";
+        if (esVacio(nombre)) return "El nombre del medicamento es obligatorio.";
+        if (stock < 0) return "El stock no puede ser negativo.";
+        if (precioUnitario <= 0) return "El precio unitario debe ser mayor que 0.";
+        if (!fechaValida(fechaVencimiento))
+            return "La fecha de vencimiento debe tener formato dd/MM/yyyy y ser una fecha real.";
+        if (dosisPorKg <= 0) return "La dosis por kilo debe ser mayor que 0.";
+        return null;
+    }
+    
+    
 }
