@@ -76,6 +76,19 @@ public class Validador {
             return false;
         }
     }
+    
+     public static boolean fechaValida(String fecha) {
+        if (fecha == null) return false;
+        try {
+            java.time.format.DateTimeFormatter formato = java.time.format.DateTimeFormatter
+                    .ofPattern("dd/MM/uuuu")
+                    .withResolverStyle(java.time.format.ResolverStyle.STRICT);
+            java.time.LocalDate f = java.time.LocalDate.parse(fecha.trim(), formato);
+            return !f.isAfter(java.time.LocalDate.now());
+        } catch (java.time.format.DateTimeParseException e) {
+            return false;
+        }
+    }
 
     public static String validarPersona(String dni, String nombres, String apellidos) {
         if (!dniValido(dni)){
@@ -122,4 +135,25 @@ public class Validador {
         }
         return null;
     } 
+    
+     public static String validarMascota(String codigo, String nombre, String raza, String sexo,
+                                        String fechaNacimiento, double peso, String estado) {
+        if (esVacio(codigo)){
+            return "El codigo de la mascota es obligatorio.";
+        }
+        if (esVacio(nombre)){
+            return "El nombre de la mascota es obligatorio.";
+        }
+        if (esVacio(raza)){
+            return "La raza es obligatoria.";
+        }
+        if (sexo == null || !(sexo.equalsIgnoreCase("Macho") || sexo.equalsIgnoreCase("Hembra"))){
+         return "El sexo debe ser Macho o Hembra.";
+        }
+        if (!fechaValida(fechaNacimiento))
+            return "La fecha de nacimiento debe tener formato dd/MM/yyyy y no ser futura.";
+        if (peso <= 0) return "El peso debe ser mayor que 0.";
+        if (esVacio(estado)) return "El estado es obligatorio.";
+        return null;
+    }
 }
