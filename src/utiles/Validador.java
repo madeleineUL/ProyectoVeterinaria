@@ -1,0 +1,125 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package utiles;
+
+/**
+ *
+ * @author EQUIPO
+ */
+public class Validador {
+    
+    private Validador() { }
+
+  
+    public static boolean esVacio(String texto) {
+        return texto == null || texto.trim().isEmpty();
+    }
+
+
+    public static boolean hayVacios(String... textos) {
+        for (int i = 0; i < textos.length; i++) {
+            if (esVacio(textos[i])){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean dniValido(String dni) {
+        return dni != null && dni.matches("\\d{8}");
+    }
+
+    public static boolean rucValido(String ruc) {
+        return ruc != null && ruc.matches("\\d{11}");
+    }
+
+    public static boolean telefonoValido(String numtelefono) {
+        return numtelefono != null && numtelefono.matches("\\d{9}|\\d{7}");
+    }
+
+    public static boolean correoValido(String correo) {
+        return correo != null && correo.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$");
+    }
+
+    // ---------- Nombres ----------
+
+    public static boolean soloLetras(String texto) {
+        return !esVacio(texto) && texto.matches("[\\p{L} ]+");
+    }
+
+    // ---------- Credenciales (RF01) ----------
+
+    public static boolean usuarioValido(String usuario) {
+        return usuario != null && usuario.matches("[A-Za-z0-9._]{4,20}");
+    }
+
+    public static boolean claveValida(String clave) {
+        return clave != null && clave.length() >= 4 && !clave.contains(" ");
+    }
+
+    // ---------- Numeros (para peso, precio, stock, etc.) ----------
+
+    public static boolean decimalPositivo(String texto) {
+        try {
+            return Double.parseDouble(texto.trim()) > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public static boolean enteroNoNegativo(String texto) {
+        try {
+            return Integer.parseInt(texto.trim()) >= 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public static String validarPersona(String dni, String nombres, String apellidos) {
+        if (!dniValido(dni)){
+            return "El DNI debe tener 8 digitos.";
+        }
+        if (!soloLetras(nombres)){
+            return "Los nombres son obligatorios y solo pueden tener letras validas.";
+        }
+        if (!soloLetras(apellidos)){
+            return "Los apellidos son obligatorios y solo pueden tener letras validas.";
+        }
+        return null;
+    }
+
+    public static String validarCliente(String dni, String nombres, String apellidos,
+                                        String telefono, String correo, String direccion) {
+        String error = validarPersona(dni, nombres, apellidos);
+        if (error != null){
+            return error;
+        }
+        if (!telefonoValido(telefono)){
+            return "El telefono debe tener 9 digitos (celular) o 7 (fijo).";
+        }
+        if (!correoValido(correo)){
+            return "El correo electronico no tiene un formato valido.";
+        }
+        if (esVacio(direccion)){
+            return "La direccion es obligatoria.";
+        }
+        return null;
+    }
+
+    public static String validarEmpleado(String dni, String nombres, String apellidos,
+                                         String usuario, String clave) {
+        String error = validarPersona(dni, nombres, apellidos);
+        if (error != null){
+            return error;
+        }
+        if (!usuarioValido(usuario)){
+            return "El usuario debe tener de 4 a 20 caracteres (letras, numeros, . o _).";
+        }
+        if (!claveValida(clave)){
+            return "La contrasena debe tener al menos 4 caracteres y sin espacios.";
+        }
+        return null;
+    } 
+}
