@@ -9,12 +9,16 @@ package modelo;
  * @author EQUIPO
  */
 public abstract class Empleado extends Persona {
-    private String usuario;
-    private String contraseña;
-    private String rol;
+    protected String usuario;
+    protected String contraseña;
+    protected String rol;
 
     public Empleado(String DNI, String nombre, String apellido) {
         super(DNI, nombre, apellido);
+    }
+
+    public String getDNI(){
+        return DNI;
     }
 
 
