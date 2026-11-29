@@ -14,10 +14,10 @@ public class Factura extends Comprobante {
     private String ruc;
     private String razonSocial;
 
-    public Factura(int numero, String fecha, Cliente cliente) {
-        super(numero, fecha, cliente);
-        this.ruc = ruc;
-        this.razonSocial = razonSocial;
+    public Factura(int numero, String fecha, Cliente cliente,String ruc, String razonSocial) {
+    super(numero, fecha, cliente);
+    this.ruc = ruc;
+    this.razonSocial = razonSocial;
     }
 
     public String getRuc() {
