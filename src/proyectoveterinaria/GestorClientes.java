@@ -1,4 +1,4 @@
-/*
+    /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
@@ -48,8 +48,14 @@ public class GestorClientes {
             return fallar("No se encontro un cliente con ese DNI.");
         }
 
-        clientes[pos] = c;
+        Cliente actual = clientes[pos];
+        actual.setNombre(c.getNombre());
+        actual.setApellido(c.getApellido());
+        actual.setTelefono(c.getTelefono());
+        actual.setCorreo(c.getCorreo());
+        actual.setDireccion(c.getDireccion());
         return true;
+
     }
 
     // ---------- ELIMINAR ----------
