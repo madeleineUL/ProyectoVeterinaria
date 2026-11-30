@@ -13,11 +13,17 @@ public class DetalleComprobante {
     private String concepto;
     private int cantidad;
     private double precio;   // precio unitario sin el igv
+    private boolean aplicaDescuento;
 
     public DetalleComprobante(String concepto, int cantidad, double precio) {
+        this(concepto, cantidad, precio, false);
+    } //no aplica descuento
+    
+    public DetalleComprobante(String concepto, int cantidad, double precio, boolean aplicaDescuento) {
         this.concepto = concepto;
         this.cantidad = cantidad;
         this.precio = precio;
+        this.aplicaDescuento = aplicaDescuento;
     }
 
     public String getConcepto() {
@@ -33,6 +39,11 @@ public class DetalleComprobante {
     public double getSubtotal() {
         return cantidad * precio;
     }
+
+    public boolean isAplicaDescuento() {
+        return aplicaDescuento;
+    }
+    
 
     @Override
     public String toString() {

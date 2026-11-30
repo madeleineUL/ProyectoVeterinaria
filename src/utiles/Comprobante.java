@@ -81,6 +81,8 @@ public abstract class Comprobante {
         return true;
     }
     
+    
+    
     private void ampliarArreglo() {
         DetalleComprobante[] nuevo = new DetalleComprobante[detalles.length * 2];
         for (int i = 0; i < cantidadDetalles; i++) {
@@ -91,10 +93,16 @@ public abstract class Comprobante {
     
     public void calcularTotal() {
         double suma = 0;
+        double sumaConDescuento = 0;
+        
         for (int i = 0; i < cantidadDetalles; i++) {
             suma += detalles[i].getSubtotal();
+            if (detalles[i].isAplicaDescuento()){
+                sumaConDescuento += detalles[i].getSubtotal();
+            }
         }
         subtotal = redondear(suma);
+        
         if (cliente == null) {
             descuento = 0;
         } else {

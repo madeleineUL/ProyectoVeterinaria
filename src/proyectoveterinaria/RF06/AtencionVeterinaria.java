@@ -165,7 +165,7 @@ public class AtencionVeterinaria {
     }
     public void volcarEnComprobante(Comprobante c) {
         Servicio servicio = cita.getServicioSolicitado();
-        c.agregarDetalle(new DetalleComprobante(servicio.getNombre(), 1, servicio.getPrecioBase()));
+        c.agregarDetalle(new DetalleComprobante(servicio.getNombre(), 1, servicio.getPrecioBase(), true));
 
         for (int i = 0; i < cantidadMedicamentos; i++) {
             Medicamento m = medicamentos[i].getMedicamento();
