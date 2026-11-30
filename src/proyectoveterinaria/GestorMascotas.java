@@ -91,7 +91,9 @@ public class GestorMascotas {
         ultimoError = "";
 
         int pos = posicionPorCodigo(codigoMascota);
-        if (pos == -1) return fallar("No se encontro una mascota con ese codigo.");
+        if (pos == -1){
+            return fallar("No se encontro una mascota con ese codigo.");
+        }
 
         for (int i = pos; i < cantidad - 1; i++) {
             mascotas[i] = mascotas[i + 1];   // desplaza a la izquierda
@@ -120,8 +122,12 @@ public class GestorMascotas {
      
      public Mascota buscarPorCodigo(String codigoMascota) {
         int pos = posicionPorCodigo(codigoMascota);
-        return pos == -1 ? null : mascotas[pos];
-    }
+        if (pos == -1) {
+            return null;
+        } else {
+            return mascotas[pos];
+        }    
+     }
      
       public boolean existeCodigo(String codigo) {
         return posicionPorCodigo(codigo) != -1;

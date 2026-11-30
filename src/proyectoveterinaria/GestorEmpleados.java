@@ -86,7 +86,11 @@ public class GestorEmpleados {
     // ---------- BUSCAR ----------
     public Empleado buscarPorDNI(String dni) {
         int pos = posicionPorDNI(dni);
-        return pos == -1 ? null : empleados[pos];
+        if (pos == -1) {
+            return null;
+        } else {
+            return empleados[pos];
+        }    
     }
 
     public Empleado buscarPorUsuario(String usuario) {
@@ -105,7 +109,9 @@ public class GestorEmpleados {
 
     // ---------- AUTENTICAR ----------
     public Empleado autenticar(String usuario, String clave) {
-        if (usuario == null || clave == null) return null;
+        if (usuario == null || clave == null){
+            return null;
+        }
         Empleado e = buscarPorUsuario(usuario);
         if (e != null && e.getContraseña().equals(clave)) {
             return e;
@@ -139,22 +145,32 @@ public class GestorEmpleados {
     }
 
     // ---------- GETTERS ----------
-    public int getCantidad() { return cantidad; }
+    public int getCantidad() {
+        return cantidad; 
+    }
 
     public Empleado getEmpleado(int i) {
         if (i < 0 || i >= cantidad) return null;
         return empleados[i];
     }
-    public String getUltimoError() { return ultimoError; }
+    public String getUltimoError() {
+        return ultimoError; 
+    }
 
     private String validarDatos(Empleado e) {
-        if (e == null) return "El empleado no puede ser nulo.";
+        if (e == null){
+            return "El empleado no puede ser nulo.";
+        }
 
         String error = Validador.validarEmpleado(e.getDNI(), e.getNombre(),
                 e.getApellido(), e.getUsuario(), e.getContraseña());
-        if (error != null) return error;
+        if (error != null){
+            return error;
+        }
 
-        if (e.getRol() == null || e.getRol().trim().isEmpty()) return "Debe seleccionar un rol.";
+        if (e.getRol() == null || e.getRol().trim().isEmpty()){
+            return "Debe seleccionar un rol.";
+        }
         return null;
     }
 

@@ -96,7 +96,11 @@ public class GestorServicios {
     
     public Servicio buscarPorCodigo(String codigo) {
         int pos = posicionPorCodigo(codigo);
-        return pos == -1 ? null : servicios[pos];
+        if (pos == -1) {
+            return null;
+        } else {
+            return servicios[pos];
+        }    
     }
 
     public boolean existeCodigo(String codigo) {
