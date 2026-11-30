@@ -57,11 +57,27 @@ public class AtencionVeterinaria {
 
     public String registrarDatosClinicos(String diagnostico, String observaciones, String tratamiento) {
         String error = validarModificable();
-        if (error != null) return error;
+        if (error != null){
+            return error;
+        }
+        if (diagnostico == null) {
+            this.diagnostico = "";
+        } else {
+            this.diagnostico = diagnostico.trim();
+        }       
 
-        this.diagnostico = (diagnostico == null) ? "" : diagnostico.trim();
-        this.observaciones = (observaciones == null) ? "" : observaciones.trim();
-        this.tratamiento = (tratamiento == null) ? "" : tratamiento.trim();
+        if (observaciones == null) {
+            this.observaciones = "";
+        } else {
+            this.observaciones = observaciones.trim();
+        }
+
+        if (tratamiento == null) {
+            this.tratamiento = "";
+        } else {
+            this.tratamiento = tratamiento.trim();
+        }
+
         return null;
     }
 
@@ -131,7 +147,9 @@ public class AtencionVeterinaria {
     public String validarMedicamentos() {
         for (int i = 0; i < cantidadMedicamentos; i++) {
             String problema = medicamentos[i].getMedicamento().validarUso(medicamentos[i].getCantidad());
-            if (problema != null) return problema;
+            if (problema != null){
+                return problema;
+            }
         }
         return null;
     }
@@ -145,7 +163,6 @@ public class AtencionVeterinaria {
         }
         return copia;
     }
-    /** Agrega al comprobante el servicio de la cita y cada medicamento suministrado. */
     public void volcarEnComprobante(Comprobante c) {
         Servicio servicio = cita.getServicioSolicitado();
         c.agregarDetalle(new DetalleComprobante(servicio.getNombre(), 1, servicio.getPrecioBase()));
@@ -159,7 +176,6 @@ public class AtencionVeterinaria {
 
     // ---------- Metodos privados ----------
 
-    /** Solo se puede modificar mientras la atencion esta En Atencion. */
     private String validarModificable() {
         String estado = cita.getEstado();
         if (estado.equals(Cita.estadoFinalizada)){

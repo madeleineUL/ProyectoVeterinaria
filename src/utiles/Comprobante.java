@@ -65,10 +65,16 @@ public abstract class Comprobante {
 
     
     public boolean agregarDetalle(DetalleComprobante d) {
-        if (d == null || d.getCantidad() <= 0 || d.getPrecio() < 0) return false;
-        if (d.getConcepto() == null || d.getConcepto().trim().isEmpty()) return false;
+        if (d == null || d.getCantidad() <= 0 || d.getPrecio() < 0){
+            return false;
+        }
+        if (d.getConcepto() == null || d.getConcepto().trim().isEmpty()){
+            return false;
+        }
 
-        if (cantidadDetalles == detalles.length) ampliarArreglo();
+        if (cantidadDetalles == detalles.length){
+            ampliarArreglo();
+        }
         detalles[cantidadDetalles] = d;
         cantidadDetalles++;
         calcularTotal();
@@ -89,8 +95,11 @@ public abstract class Comprobante {
             suma += detalles[i].getSubtotal();
         }
         subtotal = redondear(suma);
-        descuento = (cliente == null) ? 0 : redondear(cliente.calcularDescuento(subtotal));
-
+        if (cliente == null) {
+            descuento = 0;
+        } else {
+            descuento = redondear(cliente.calcularDescuento(subtotal));
+}
         double baseImponible = subtotal - descuento;
         igv = redondear(baseImponible * tasaIgv);
         total = redondear(baseImponible + igv);

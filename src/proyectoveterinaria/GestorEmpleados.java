@@ -35,7 +35,6 @@ public class GestorEmpleados {
     }
 
     // ---------- MODIFICAR ----------
-    /** Busca al empleado por el DNI de 'e' y reemplaza sus datos (el DNI no se puede cambiar). */
     public boolean modificar(Empleado e) {
         ultimoError = "";
 
@@ -51,7 +50,6 @@ public class GestorEmpleados {
         if (otroUsuario != null && otroUsuario != actual)
             return fallar("El usuario '" + e.getUsuario() + "' ya esta en uso.");
 
-        // No dejar el sistema sin administradores al cambiar el rol
         if (actual instanceof Administrador && !(e instanceof Administrador)
                 && contarAdministradores() == 1) {
             return fallar("No se puede cambiar el rol del unico administrador del sistema.");
@@ -105,8 +103,7 @@ public class GestorEmpleados {
         return posicionPorDNI(dni) != -1;
     }
 
-    // ---------- AUTENTICAR (RF11) ----------
-    /** Devuelve el empleado si las credenciales son correctas, o null si no. */
+    // ---------- AUTENTICAR ----------
     public Empleado autenticar(String usuario, String clave) {
         if (usuario == null || clave == null) return null;
         Empleado e = buscarPorUsuario(usuario);
@@ -117,7 +114,6 @@ public class GestorEmpleados {
     }
 
     // ---------- LISTAR ----------
-    /** Copia del arreglo sin posiciones null (util para llenar el JTable). */
     public Empleado[] listar() {
         Empleado[] lista = new Empleado[cantidad];
         for (int i = 0; i < cantidad; i++) {
@@ -125,8 +121,7 @@ public class GestorEmpleados {
         }
         return lista;
     }
-
-    /** Empleados de un rol (RF05 la usa para obtener veterinarios). */
+    
     public Empleado[] listarPorRol(String rol) {
         int contador = 0;
         for (int i = 0; i < cantidad; i++) {
@@ -150,11 +145,8 @@ public class GestorEmpleados {
         if (i < 0 || i >= cantidad) return null;
         return empleados[i];
     }
-
-    /** Mensaje de la ultima operacion que devolvio false. */
     public String getUltimoError() { return ultimoError; }
 
-    // ---------- METODOS PRIVADOS AUXILIARES ----------
     private String validarDatos(Empleado e) {
         if (e == null) return "El empleado no puede ser nulo.";
 

@@ -110,7 +110,6 @@ public class GestorClientes {
         return ultimoError; 
     }
 
-    // ---------- METODOS PRIVADOS AUXILIARES ----------
     private String validarDatos(Cliente c) {
         if (c == null){
             return "El cliente no puede ser nulo.";

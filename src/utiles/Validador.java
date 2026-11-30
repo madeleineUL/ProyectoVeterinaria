@@ -40,8 +40,19 @@ public class Validador {
     }
 
     public static boolean correoValido(String correo) {
-        return correo != null && correo.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$");
+
+    if (correo == null || correo.isEmpty()) {
+        return false;
     }
+
+    int arroba = correo.indexOf("@");
+    int punto = correo.lastIndexOf(".");
+
+    if (arroba <= 0 || punto <= arroba + 1 || punto == correo.length() - 1) {
+        return false;
+    }
+
+    return true;    }
 
     // ---------- Nombres ----------
 

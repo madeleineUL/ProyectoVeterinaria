@@ -127,7 +127,11 @@ public class Cita {
         if (estado.equals(estadoCancelada) || otra.estado.equals(estadoCancelada)){
             return false;
         }
-        if (fecha == null || !fecha.trim().equals(otra.fecha == null ? null : otra.fecha.trim())){
+        if (fecha == null || otra.fecha == null) {
+            return false;
+        }
+
+        if (!fecha.trim().equals(otra.fecha.trim())) {
             return false;
         }
 

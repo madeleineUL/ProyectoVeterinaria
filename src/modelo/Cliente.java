@@ -74,7 +74,11 @@ public class Cliente extends Persona {
     }
 
     public String getCategoria() {
-        return esFrecuente() ? "Cliente Frecuente" : "Cliente Regular";
+        if (esFrecuente()) {
+            return "Cliente Frecuente";
+        } else {
+            return "Cliente Regular";
+        }    
     }
 
   
