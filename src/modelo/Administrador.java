@@ -31,10 +31,11 @@ public class Administrador extends Empleado {
     @Override
     public String[] getOpcionesMenu() {
         return new String[] {
-            "Gestionar empleados",
-            "Gestionar servicios",
-            "Reportes"
-        };
+            opcionEmpleados,
+            opcionServicios,
+            opcionMedicamentos,   // RF07: el enunciado no asigna este rol; se deja al Administrador
+            opcionReportes
+      };
     }
     
 }

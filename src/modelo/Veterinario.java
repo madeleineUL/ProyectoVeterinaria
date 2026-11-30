@@ -62,9 +62,9 @@ public class Veterinario extends Empleado {
     @Override
     public String[] getOpcionesMenu() {
         return new String[] {
-            "Registrar diagnosticos",
-            "Registrar tratamientos",
-            "Finalizar atenciones"
+            opcionDiagnosticos,
+            opcionTratamientos,
+            opcionFinalizar
         };
     }
  

@@ -27,9 +27,9 @@ public class Recepcionista extends Empleado {
     @Override
     public String[] getOpcionesMenu() {
         return new String[] {
-            "Gestionar clientes",
-            "Gestionar mascotas",
-            "Programar citas"
+            opcionClientes,
+            opcionMascotas,
+            opcionCitas
         };
     }
 

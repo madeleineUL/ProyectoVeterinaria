@@ -16,6 +16,18 @@ public abstract class Empleado extends Persona {
     public static final String rolAdministrador = "Administrador";
     public static final String rolRecepcion = "Recepcionista";
     public static final String rolVeterinario = "Veterinario";
+    
+     public static final String opcionEmpleados = "Gestionar empleados";
+    public static final String opcionServicios = "Gestionar servicios";
+    public static final String opcionMedicamentos = "Gestionar medicamentos";
+    public static final String opcionReportes = "Reportes";
+    public static final String opcionClientes = "Gestionar clientes";
+    public static final String opcionMascotas = "Gestionar mascotas";
+    public static final String opcionCitas = "Programar citas";
+    public static final String opcionDiagnosticos = "Registrar diagnosticos";
+    public static final String opcionTratamientos = "Registrar tratamientos";
+    public static final String opcionFinalizar = "Finalizar atenciones";
+    
 
     public Empleado(String DNI, String nombre, String apellido,
                     String usuario, String contraseña) {
@@ -46,10 +58,13 @@ public abstract class Empleado extends Persona {
     }
     
     
-
-    
     public abstract String getRol();
     public abstract String[] getOpcionesMenu();
+    
+    @Override
+    public String toString() {
+        return getDNI() + " - " + getNombre() + " " + getApellido() + " (" + getRol() + ")";
+    }
     
     
     
