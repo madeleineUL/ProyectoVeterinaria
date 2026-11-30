@@ -1,9 +1,8 @@
-
-package proyectovteterinaria.RF05;
+package proyectoveterinaria.RF05;
 
 import proyectoveterinaria.RF04.Servicio;
 
-public class mainrf05 {
+public class MainRF05 {
 
     static int total = 0;
     static int exitosas = 0;
@@ -80,7 +79,7 @@ public class mainrf05 {
             !cita2.cambiarEstado(Cita.estadoEnAtencion)
         );
 
-        // 4. Cálculo de horarios
+        // 4. Calculo de horarios
         verificar(
             "Calcula correctamente la hora de inicio",
             cita2.getInicioEnMinutos() == 660
@@ -91,7 +90,7 @@ public class mainrf05 {
         );
 
         verificar(
-            "Calcula correctamente la hora de finalización",
+            "Calcula correctamente la hora de finalizacion",
             cita3.getFinEnMinutos() == 630
         );
 
@@ -114,9 +113,15 @@ public class mainrf05 {
             !cita3.seCruzaEnHorario(cita5)
         );
 
+        // Cita que SI se cruzaria (10:10) pero esta cancelada
+        Cita cita6 = new Cita(
+            6, null, null, "29/11/2026", "10:10", servicio
+        );
+        cita6.cancelar();
+
         verificar(
             "No considera cruces con citas canceladas",
-            !cita2.seCruzaEnHorario(cita3)
+            !cita3.seCruzaEnHorario(cita6) && !cita6.seCruzaEnHorario(cita3)
         );
 
         // 6. Resultado final
@@ -125,6 +130,5 @@ public class mainrf05 {
         System.out.println("Pruebas realizadas: " + total);
         System.out.println("Pruebas exitosas: " + exitosas);
         System.out.println("Pruebas fallidas: " + (total - exitosas));
-
     }
 }
