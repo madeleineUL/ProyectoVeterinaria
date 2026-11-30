@@ -4,10 +4,16 @@
  */
 package vistaGUI;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Window;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableModel;
 import javax.swing.UIManager;
 
 /**
@@ -52,4 +58,45 @@ public class Ui {
         return respuesta == JOptionPane.YES_OPTION;
     }
     
+
+    /** Franja superior verde con el titulo de la ventana. */
+    public static JPanel encabezado(String texto) {
+        JLabel titulo = new JLabel(texto, SwingConstants.LEFT);
+        titulo.setFont(FUENTE_TITULO);
+        titulo.setForeground(Color.WHITE);
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBackground(COLOR_PRINCIPAL);
+        panel.setBorder(BorderFactory.createEmptyBorder(12, 20, 12, 20));
+        panel.add(titulo, BorderLayout.CENTER);
+        return panel;
+    }
+
+    /** Modelo de tabla cuyas celdas no se pueden editar a mano. */
+    public static DefaultTableModel modeloTabla(String... columnas) {
+        return new DefaultTableModel(columnas, 0) {
+            @Override
+            public boolean isCellEditable(int fila, int columna) {
+                return false;
+            }
+        };
+    }
+
+    /** Convierte texto a decimal (acepta coma o punto). Devuelve -1 si no es un numero. */
+    public static double aDecimal(String texto) {
+        try {
+            return Double.parseDouble(texto.trim().replace(',', '.'));
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
+    /** Convierte texto a entero. Devuelve -1 si no es un numero entero. */
+    public static int aEntero(String texto) {
+        try {
+            return Integer.parseInt(texto.trim());
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
 }

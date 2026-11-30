@@ -88,6 +88,20 @@ public class Validador {
         }
     }
     
+     /** Fecha real con formato dd/MM/yyyy (puede ser pasada o futura; para vencimientos). */
+    public static boolean fechaReal(String fecha) {
+        if (fecha == null) return false;
+        try {
+            java.time.format.DateTimeFormatter formato = java.time.format.DateTimeFormatter
+                    .ofPattern("dd/MM/uuuu")
+                    .withResolverStyle(java.time.format.ResolverStyle.STRICT);
+            java.time.LocalDate.parse(fecha.trim(), formato);
+            return true;
+        } catch (java.time.format.DateTimeParseException e) {
+            return false;
+        }
+    }
+
      public static boolean fechaValida(String fecha) {
         if (fecha == null) return false;
         try {
@@ -181,7 +195,7 @@ public class Validador {
         if (esVacio(nombre)) return "El nombre del medicamento es obligatorio.";
         if (stock < 0) return "El stock no puede ser negativo.";
         if (precioUnitario <= 0) return "El precio unitario debe ser mayor que 0.";
-        if (!fechaValida(fechaVencimiento))
+        if (!fechaReal(fechaVencimiento))
             return "La fecha de vencimiento debe tener formato dd/MM/yyyy y ser una fecha real.";
         if (dosisPorKg <= 0) return "La dosis por kilo debe ser mayor que 0.";
         return null;

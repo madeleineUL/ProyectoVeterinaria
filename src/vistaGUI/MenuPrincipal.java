@@ -132,16 +132,16 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 
         switch (opcion) {
             case Empleado.opcionEmpleados:
-                enConstruccion(opcion);   // new FrmEmpleados(clinica).setVisible(true);
+                new FrmEmpleados(clinica).setVisible(true);
                 break;
             case Empleado.opcionServicios:
-                enConstruccion(opcion);   // new FrmServicios(clinica).setVisible(true);
+                new FrmServicios(clinica).setVisible(true);
                 break;
             case Empleado.opcionMedicamentos:
-                enConstruccion(opcion);   // new FrmMedicamentos(clinica).setVisible(true);
+                new FrmMedicamentos(clinica).setVisible(true);
                 break;
             case Empleado.opcionReportes:
-                enConstruccion(opcion);   // new FrmReportes(clinica).setVisible(true);
+                new FrmReportes(clinica).setVisible(true);
                 break;
             case Empleado.opcionClientes:
                 enConstruccion(opcion);   // new FrmClientes(clinica).setVisible(true);
