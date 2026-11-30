@@ -9,6 +9,7 @@ public class GestorComprobantes {
 
     private Comprobante[] comprobantes;
     private int cantidad;
+    private int correlativo = 0;
 
     public GestorComprobantes() {
         comprobantes = new Comprobante[10];
@@ -99,5 +100,26 @@ public class GestorComprobantes {
 
         comprobantes = nuevo;
     }
+    
+    public int getSiguienteNumero() {
+        return correlativo + 1; 
+    }
+
+    public int getUltimoNumero() {
+        return correlativo; 
+    }
+    
+    public int getCantidad() {
+        return cantidad; 
+    }
+
+    
+    public Comprobante buscarPorNumero(int numero) {
+        for (int i = 0; i < cantidad; i++) {
+            if (comprobantes[i].getNumero() == numero) return comprobantes[i];
+        }
+        return null;
+    }
+    
 }
 
