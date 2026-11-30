@@ -156,6 +156,10 @@ public abstract class Comprobante {
     public String toString() {
         return getTipo() + " " + getNumeroFormateado() + " - Total: " + dinero(total);
     }
-    
+
+    public double getIgv() {
+        return igv;
+    }
+
     
 }
