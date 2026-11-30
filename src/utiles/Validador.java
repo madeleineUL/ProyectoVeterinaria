@@ -60,7 +60,7 @@ public class Validador {
         return !esVacio(texto) && texto.matches("[\\p{L} ]+");
     }
 
-    // ---------- Credenciales (RF01) ----------
+    // ---------- Credenciales ----------
 
     public static boolean usuarioValido(String usuario) {
         return usuario != null && usuario.matches("[A-Za-z0-9._]{4,20}");
@@ -70,7 +70,7 @@ public class Validador {
         return clave != null && clave.length() >= 4 && !clave.contains(" ");
     }
 
-    // ---------- Numeros (para peso, precio, stock, etc.) ----------
+    // ---------- Numeros ----------
 
     public static boolean decimalPositivo(String texto) {
         try {
