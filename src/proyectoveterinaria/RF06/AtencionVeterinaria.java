@@ -6,7 +6,7 @@ package proyectoveterinaria.RF06;
 
 import proyectoveterinaria.RF03.Medicamento;
 import proyectoveterinaria.RF04.Servicio;
-import proyectovteterinaria.RF05.Cita;
+import proyectoveterinaria.RF05.Cita;
 import utiles.Comprobante;
 import utiles.DetalleComprobante;
 

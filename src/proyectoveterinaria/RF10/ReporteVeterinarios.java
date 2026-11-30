@@ -13,7 +13,7 @@ import modelo.Veterinario;
 import modelo.Reporte;
 import proyectoveterinaria.GestorEmpleados;
 import proyectoveterinaria.GestorCitas;
-import proyectovteterinaria.RF05.Cita;
+import proyectoveterinaria.RF05.Cita;
 
 public class ReporteVeterinarios implements Reporte {
 

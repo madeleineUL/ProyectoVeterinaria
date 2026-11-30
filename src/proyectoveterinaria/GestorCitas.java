@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package proyectoveterinaria;
-import proyectovteterinaria.RF05.Cita;
+import proyectoveterinaria.RF05.Cita;
 import modelo.Veterinario;
 import modelo.Empleado;
 import proyectoveterinaria.RF03.Mascota;

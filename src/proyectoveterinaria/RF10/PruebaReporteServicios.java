@@ -14,7 +14,7 @@ import proyectoveterinaria.GestorEmpleados;
 import proyectoveterinaria.GestorServicios;
 import proyectoveterinaria.RF03.Perro;
 import proyectoveterinaria.RF04.Servicio;
-import proyectovteterinaria.RF05.Cita;
+import proyectoveterinaria.RF05.Cita;
 import proyectoveterinaria.GestorCitas;
 
 public class PruebaReporteServicios {
