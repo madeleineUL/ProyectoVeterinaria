@@ -46,6 +46,27 @@ public class Registro_Servicios {
         System.out.println("Servicio registrado correctamente.");
     }
 
+    // ---------- Registro para las pruebas ----------
+    public boolean registrarServicio(Servicio nuevoServicio) {
+
+        if (contador >= servicios.length) {
+            return false;
+        }
+
+        if (nuevoServicio == null) {
+            return false;
+        }
+
+        if (buscarPorCodigo(nuevoServicio.getCodigo()) != null) {
+            return false;
+        }
+
+        servicios[contador] = nuevoServicio;
+        contador++;
+
+        return true;
+    }
+
     public Servicio buscarPorCodigo(String codigo) {
 
         for (int i = 0; i < contador; i++) {
